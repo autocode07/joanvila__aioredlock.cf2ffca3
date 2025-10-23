@@ -100,23 +100,6 @@ class Aioredlock:
 
             raise
 
-    async def _auto_extend(self, lock):
-        """
-        Tries to reset the lock's lifetime to lock_timeout every 0.6*lock_timeout automatically
-        In case of fault the LockError exception will be raised
-        :param lock: :class:`aioredlock.Lock`
-        :raises: LockError in case of fault
-        """
-
-        await asyncio.sleep(0.6 * self.internal_lock_timeout)
-        try:
-            await self.extend(lock)
-        except Exception:
-            self.log.debug('Error in extending the lock "%s"',
-                           lock.resource)
-
-        self._watchdogs[lock.resource] = asyncio.ensure_future(self._auto_extend(lock))
-
     async def lock(self, resource, lock_timeout=None):
         """
         Tries to acquire de lock.
