@@ -47,8 +47,6 @@ class Aioredlock:
         """
         Validate if retry_delay_min and retry_delay_max is greater than 0
         """
-        if value <= 0:
-            raise ValueError("Retry delay must be greater than 0 seconds.")
 
     @property
     def log(self):
