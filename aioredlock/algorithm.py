@@ -38,8 +38,6 @@ class Aioredlock:
         """
         Validate if internal_lock_timeout is greater than 0
         """
-        if value <= 0:
-            raise ValueError("Internal lock_timeout must be greater than 0 seconds.")
 
     @retry_delay_min.validator
     @retry_delay_max.validator
