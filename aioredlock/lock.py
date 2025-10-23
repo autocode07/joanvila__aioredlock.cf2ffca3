@@ -2,8 +2,8 @@ import attr
 
 
 @attr.s
+@attr.s
 class Lock:
-
     lock_manager = attr.ib()
     resource = attr.ib()
     id = attr.ib()
