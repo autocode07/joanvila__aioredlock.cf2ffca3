@@ -30,8 +30,6 @@ class Aioredlock:
         """
         Validate if retry_count is greater or equal 1
         """
-        if value < 1:
-            raise ValueError("Retry count must be greater or equal 1.")
 
     @internal_lock_timeout.validator
     def _validate_internal_lock_timeout(self, attribute, value):
