@@ -21,6 +21,7 @@ class Aioredlock:
     internal_lock_timeout = attr.ib(default=10.0, converter=float)
 
     def __attrs_post_init__(self):
+        """TODO: Implement this function"""
         self.redis = Redis(self.redis_connections)
         self._watchdogs = {}
         self._locks = {}
